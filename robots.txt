@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Note to self: keep the X files out of search results.
+Disallow: /x-files.txt

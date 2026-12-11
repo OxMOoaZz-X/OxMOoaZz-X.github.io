@@ -1,0 +1,19 @@
+# Jekyll settings for GitHub Pages. Only the blog uses Jekyll; every other page is plain HTML.
+title: Moaz Alaa El-Deen X
+url: https://oxmooazz-x.github.io
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+highlighter: rouge
+permalink: /blog/:title/
+exclude:
+  - README.md
+  - "*.zip"
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: en

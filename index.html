@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moaz Alaa El-Deen X | Penetration Tester</title>
+  <meta name="description" content="Moaz Alaa El-Deen X: penetration tester and Computer Science student in Cairo. Pentesting first, networking where it started, and everything else I'm still exploring.">
+  <meta property="og:title" content="Moaz Alaa El-Deen X | Penetration Tester">
+  <meta property="og:description" content="Jack of all trades, master of one.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://oxmooazz-x.github.io/wave.jpg">
+  <meta name="theme-color" content="#0B0C0E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js"></script>
+</head>
+<body>
+  <!--
+    Hey, you're reading the source. Good instinct.
+    There's a flag hidden on this site. Format: X{...}
+    This comment isn't it. Robots know more than they should.
+  -->
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Moaz Alaa El-Deen X, home" data-i18n-attr="aria-label:brandLabel">
+        <span class="x-mark shine">X.</span>
+        <span class="brand-name" data-i18n="brandName">Moaz Alaa El-Deen</span>
+      </a>
+      <div class="header-right">
+        <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:navLabel">
+          <a href="#pentest" data-i18n="navWork">Work</a>
+          <a href="#field" class="nav-optional" data-i18n="navField">Field work</a>
+          <a href="#route" class="nav-optional" data-i18n="navRoute">Route</a>
+          <a href="blog.html" class="nav-optional" data-i18n="navWriteups">Blog</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="اقرأ الموقع بالعربي"><span class="ar-glyph">ع</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 900px)" srcset="wave-mobile.jpg">
+        <img src="wave.jpg" alt="" width="2560" height="1440" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="motto" dir="ltr">“Jack of all trades, master of one”</p>
+        <h1 class="hero-name" id="hero-name">
+          <span class="name shine-white" data-i18n="heroName">Moaz Alaa El-Deen</span><span class="x shine">X</span>
+        </h1>
+        <p class="roles">
+          <span class="main-role" data-i18n="mainRole">Penetration Tester</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="rotator" id="rotator" aria-live="off">Cybersecurity</span>
+        </p>
+        <p class="hero-tagline" data-i18n="tagline">Curious about how things work, and how they fail.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pentest" data-i18n="ctaReport">See the pentest report</a>
+          <button class="btn" type="button" data-open-terminal><span class="ltr">&gt;_</span> <span data-i18n="ctaTerminal">Open the terminal</span></button>
+        </div>
+      </div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"></span>
+  </section>
+
+  <main id="main">
+    <div class="route" aria-hidden="true"><svg id="route-svg"></svg></div>
+
+    <!-- Fields map -->
+    <section class="section" id="fields" data-route>
+      <div class="wrap fields">
+        <div class="reveal">
+          <div class="section-head" style="margin-bottom:2rem">
+            <h2 data-i18n="fieldsTitle">Fields I've stepped into</h2>
+            <p data-i18n="fieldsText">I'm Moaz, a Computer Science student at Arab Open University in Cairo. Penetration testing is my main direction and networking is where I started. The rest is me stepping into new fields to see how they connect.</p>
+          </div>
+          <div class="scan">
+            <div class="scan-cmd">map --fields</div>
+            <ul id="scan-list"></ul>
+            <p class="scan-hint" data-i18n="scanHint">Pick a field, or hover the map.</p>
+          </div>
+        </div>
+        <div class="map-stage reveal" id="map-stage">
+          <canvas id="field-map" aria-hidden="true"></canvas>
+          <div class="node-card" id="node-card" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penetration test -->
+    <section class="section" id="pentest" data-route>
+      <div class="wrap">
+        <div class="feature">
+          <div class="feature-copy reveal">
+            <h2 data-i18n="ptTitle">Two ways into any account, including admin</h2>
+            <p data-i18n="ptP1">My final project for the Tips Hindawi Penetration Testing Track: a black-box test of the NileCare Patient Portal, done by hand with Burp Suite and browser DevTools, following the OWASP Testing Guide.</p>
+            <p data-i18n="ptP2">I confirmed five vulnerabilities with working proofs of concept. Two are critical, and each one alone is enough to take over any account.</p>
+            <p data-i18n="ptP3">After submitting, I kept going on the same lab and documented 11 more findings, 4 of them critical, in a separate write-up.</p>
+            <div class="feature-links">
+              <a class="btn btn-primary" href="https://github.com/OxMOoaZz-X/nilecare-pentest-report/blob/main/NileCare-Patient-Portal-Pentest-Report.pdf" target="_blank" rel="noopener" data-i18n="ptPdf">Read the full report (PDF)</a>
+              <a class="btn" href="https://github.com/OxMOoaZz-X/nilecare-pentest-report/blob/main/ADDITIONAL-FINDINGS.md" target="_blank" rel="noopener" data-i18n="ptMore">The 11 extra findings</a>
+              <a class="btn" href="https://github.com/OxMOoaZz-X/nilecare-pentest-report" target="_blank" rel="noopener" data-i18n="viewGithub">View on GitHub</a>
+            </div>
+            <p class="fineprint" data-i18n="ptFine">Tested on an authorized training lab. No production system or real patient data was involved.</p>
+          </div>
+
+          <div class="reveal">
+            <p class="muted" style="font-size:.88rem;margin-bottom:.8rem" data-i18n="ptTap">Tap a finding to see what went wrong.</p>
+            <ol class="findings" id="findings">
+              <li class="finding">
+                <button class="finding-btn" aria-expanded="false" aria-controls="f1">
+                  <span class="finding-id">F-01</span>
+                  <span class="finding-title"><span data-i18n="f1t">Password reset token disclosure</span><small><span data-i18n="f1s">Broken authentication, account takeover</span> · <span class="ltr">CWE-640</span></small></span>
+                  <span class="sev" data-level="4"><span class="sev-bars"><i></i><i></i><i></i><i></i></span><span data-i18n="sevCritical">Critical</span></span>
+                </button>
+                <div class="finding-body" id="f1"><div><p data-i18n="f1d">The reset token came back in the HTTP response instead of being sent by email. Anyone could reset any account's password, the admin's included.</p></div></div>
+              </li>
+              <li class="finding">
+                <button class="finding-btn" aria-expanded="false" aria-controls="f2">
+                  <span class="finding-id">F-02</span>
+                  <span class="finding-title"><span data-i18n="f2t">Stored cross-site scripting</span><small><span data-i18n="f2s">Blacklist filter bypass</span> · <span class="ltr">CWE-79</span></small></span>
+                  <span class="sev" data-level="4"><span class="sev-bars"><i></i><i></i><i></i><i></i></span><span data-i18n="sevCritical">Critical</span></span>
+                </button>
+                <div class="finding-body" id="f2"><div><p data-i18n="f2d">The input filter removed blocked tags in a single pass, so a nested-tag payload survived it and ran stored JavaScript on the dashboard. You can try a version of it in the lab below.</p></div></div>
+              </li>
+              <li class="finding">
+                <button class="finding-btn" aria-expanded="false" aria-controls="f3">
+                  <span class="finding-id">F-03</span>
+                  <span class="finding-title"><span data-i18n="f3t">Discount and price manipulation</span><small><span data-i18n="f3s">Business logic flaw</span> · <span class="ltr">CWE-840</span></small></span>
+                  <span class="sev" data-level="3"><span class="sev-bars"><i></i><i></i><i></i><i></i></span><span data-i18n="sevHigh">High</span></span>
+                </button>
+                <div class="finding-body" id="f3"><div><p data-i18n="f3d">When booking a lab test, the server trusted a discount value sent by the client. Changing that request changed the price.</p></div></div>
+              </li>
+              <li class="finding">
+                <button class="finding-btn" aria-expanded="false" aria-controls="f4">
+                  <span class="finding-id">F-04</span>
+                  <span class="finding-title"><span data-i18n="f4t">Clickjacking</span><small><span data-i18n="f4s">Missing anti-framing protection</span> · <span class="ltr">CWE-1021</span></small></span>
+                  <span class="sev" data-level="2"><span class="sev-bars"><i></i><i></i><i></i><i></i></span><span data-i18n="sevMedium">Medium</span></span>
+                </button>
+                <div class="finding-body" id="f4"><div><p data-i18n="f4d">The portal could be loaded inside another site's frame. One header, X-Frame-Options or CSP frame-ancestors, closes the whole attack class.</p></div></div>
+              </li>
+              <li class="finding">
+                <button class="finding-btn" aria-expanded="false" aria-controls="f5">
+                  <span class="finding-id">F-05</span>
+                  <span class="finding-title"><span data-i18n="f5t">Unrestricted date field</span><small><span data-i18n="f5s">Improper input validation</span> · <span class="ltr">CWE-20</span></small></span>
+                  <span class="sev" data-level="1"><span class="sev-bars"><i></i><i></i><i></i><i></i></span><span data-i18n="sevLow">Low</span></span>
+                </button>
+                <div class="finding-body" id="f5"><div><p data-i18n="f5d">A date field accepted values without any restriction on the server side.</p></div></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- XSS lab -->
+        <div class="lab reveal" id="lab">
+          <div>
+            <h3 data-i18n="labTitle">Try F-02 yourself</h3>
+            <p data-i18n="labP1">A small recreation of the filter I bypassed. It strips a few dangerous words from your input, but only in one pass. Your goal: get an image tag with an event handler through it.</p>
+            <p class="lab-rules">filter(input):
+  remove <b>&lt;script</b>, <b>&lt;img</b>, <b>onerror</b>, <b>javascript:</b>
+  (once, left to right, not repeated)</p>
+            <p class="muted" style="font-size:.82rem" data-i18n="labSafe">Nothing you type here runs. The result is checked as text and shown back to you.</p>
+          </div>
+          <div>
+            <label class="lab-label" for="lab-input" data-i18n="labLabel">Your payload</label>
+            <input class="lab-input" id="lab-input" type="text" spellcheck="false" autocomplete="off" value='&lt;img src=x onerror=alert(1)&gt;'>
+            <div class="lab-actions">
+              <button class="btn btn-primary" type="button" id="lab-run" data-i18n="labRun">Run it through the filter</button>
+              <button class="btn" type="button" id="lab-hint" data-i18n="labHintBtn">Hint</button>
+              <button class="btn" type="button" id="lab-answer" data-i18n="labAnswerBtn">Show the answer</button>
+            </div>
+            <span class="lab-label" data-i18n="labOutLabel">What survives the filter</span>
+            <div class="lab-out" id="lab-out" aria-live="polite"></div>
+            <p class="lab-status" id="lab-status" aria-live="polite"></p>
+            <div class="lab-popup" id="lab-popup" role="alert">
+              <strong data-i18n="labPopTitle">XSS: the payload survived</strong>
+              <p data-i18n="labPopText">On the real portal, this is where stored JavaScript ran on the dashboard. Here it's only text, so nothing ran.</p>
+            </div>
+            <p class="lab-hint" id="lab-hint-text" hidden data-i18n="labHint">The filter deletes a word once and never looks again. What if deleting it creates the same word?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI agent -->
+    <section class="section" id="agent" data-route>
+      <div class="wrap agent">
+        <div class="agent-demo reveal" id="agent-demo">
+          <div class="demo-top">
+            <span><span class="dot"></span>Store agent on WhatsApp</span>
+            <button class="demo-replay" id="demo-replay" type="button" data-i18n="replay">Replay</button>
+          </div>
+          <div class="bubble bubble-customer" dir="rtl" lang="ar">مساء الخير، شوفلي الكيبورد الميكانيكال والماوس الجيمينج متاحين ولا لأ؟ وضيفلي واحد من كل نوع للسلة، واعملي تشيك أوت لعنواني في القاهرة - المعادي.</div>
+          <div class="typing" id="demo-typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ul class="toolcalls" id="demo-tools">
+            <li><span class="fn">search_products</span>("mechanical keyboard")<span class="ok">200</span></li>
+            <li><span class="fn">search_products</span>("gaming mouse")<span class="ok">200</span></li>
+            <li><span class="fn">add_item_to_cart</span>(keyboard, 1)<span class="ok">200</span></li>
+            <li><span class="fn">add_item_to_cart</span>(mouse, 1)<span class="ok">200</span></li>
+            <li><span class="fn">checkout_cart</span>()<span class="ok">200</span></li>
+          </ul>
+          <div class="bubble bubble-note" data-i18n="demoNote">Order placed through the store backend. The backend doesn't store addresses yet, so the agent repeats the address back and asks the customer to confirm it with the store.</div>
+          <p class="demo-caption" data-i18n="demoCaption">An illustration of how one message turns into several tool calls. The demo video shows a real conversation.</p>
+        </div>
+
+        <div class="agent-copy reveal">
+          <h2 data-i18n="agTitle">A sales agent that only knows your cart</h2>
+          <p data-i18n="agP1">My capstone for the CodeMZ Python &amp; AI Agents Development internship, defended with a final grade of 100/100. Customers message a WhatsApp number in Arabic or English, and the agent searches products, fills the cart, checks out, tracks and cancels orders by calling 10 tools on a FastAPI and SQLite store backend, using Gemini tool calling.</p>
+          <p data-i18n="agP2">It takes real actions, so I built it around what could go wrong:</p>
+          <ul class="notes">
+            <li data-i18n="agN1"><strong>Identity comes from code, not the model.</strong> A message can't make it read or change another customer's cart.</li>
+            <li data-i18n="agN2"><strong>Ownership checks.</strong> Tracking, cancelling and removing items all verify the order belongs to whoever is asking.</li>
+            <li data-i18n="agN3"><strong>No invented numbers.</strong> It can't state a price, stock level or order status unless a tool returned it.</li>
+            <li data-i18n="agN5"><strong>Business rules live in the backend.</strong> Stock checks, empty-cart checks and restoring stock on cancellation are enforced by the API, not left to the model.</li>
+            <li data-i18n="agN4"><strong>Prompt injection.</strong> Product text from the database is treated as data. That lowers the risk; it doesn't remove it.</li>
+          </ul>
+          <p class="muted ltr" style="font-size:.85rem;margin-top:1.2rem">Python · FastAPI · SQLAlchemy · SQLite · Gemini API · Neonize</p>
+          <div class="feature-links">
+            <a class="btn btn-primary" href="https://github.com/OxMOoaZz-X/Autonomous-WhatsApp-AI-Agent-for-E-Commerce" target="_blank" rel="noopener" data-i18n="viewGithub">View on GitHub</a>
+            <a class="btn" href="https://drive.google.com/file/d/1Atw0T73XvtHRigPsknRHNdmlAwBtqwrn/view?usp=drive_link" target="_blank" rel="noopener" data-i18n="agVideo">Watch the demo video</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Field work: topology -->
+    <section class="section" id="field" data-route>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 data-i18n="fwTitle">Networks I worked on, full-time</h2>
+          <p data-i18n="fwText">Before security, I worked full-time in IT and networking across restaurant branches. Tap any device to see what I did there, or replay an outage I traced.</p>
+        </div>
+        <div class="topo reveal">
+          <div class="topo-stage">
+            <div class="topo-toolbar">
+              <span data-i18n="topoLabel">A branch network, simplified</span>
+              <button class="btn" type="button" id="topo-outage" data-i18n="topoReplay">Replay the outage</button>
+            </div>
+            <svg class="topo-svg" id="topo" viewBox="0 0 820 440" role="group" aria-label="Branch network diagram">
+              <g id="topo-links"></g>
+              <g id="topo-pkts"></g>
+              <g id="topo-devs"></g>
+            </svg>
+          </div>
+          <div class="topo-info" id="topo-info" aria-live="polite"></div>
+        </div>
+        <p class="topo-note" data-i18n="topoNote">A simplified sketch of the kind of branch I worked on, not an exact map of one site.</p>
+
+        <div class="field-extra">
+          <div class="photo-stack reveal" aria-label="Photos from field work" data-i18n-attr="aria-label:photosLabel">
+            <figure><img src="photo-dvr.jpg" alt="Holding a Hikvision DVR in front of a server rack during a CCTV setup" loading="lazy" width="520" height="1152"></figure>
+            <figure><img src="photo-router.jpg" alt="A small router mounted on a pipe with network cables plugged in" loading="lazy" width="720" height="1595"></figure>
+            <figure><img src="photo-camera.jpg" alt="An IP camera installed under the ceiling of a restaurant" loading="lazy" width="520" height="1152"></figure>
+          </div>
+          <div class="reveal">
+            <p class="muted" data-i18n="fwPhotos">Photos I took on the job in 2024. More about the role, and two problems I solved there, on the IT and networking page.</p>
+            <div class="cases">
+              <a class="case-link" href="network.html#case-1">
+                <div><h3 data-i18n="c1t">Diagnosing a branch-wide network failure</h3><p data-i18n="c1s">Internet down, cashier system cut off, and the cause wasn't where anyone expected.</p></div>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="case-link" href="network.html#case-2">
+                <div><h3 data-i18n="c2t">Building restaurant network infrastructure</h3><p data-i18n="c2s">Cabling, CCTV cameras and IP addressing across many device types.</p></div>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Route / timeline -->
+    <section class="section" id="route" data-route>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 data-i18n="rtTitle">The route so far</h2>
+          <p data-i18n="rtText">Each hop is a place I learned something. Some I stayed in, some I passed through.</p>
+        </div>
+        <ol class="hops">
+          <li class="hop">
+            <span class="hop-n">1</span>
+            <span class="hop-when" data-i18n="h1w">Sep 2023 to Jul 2027</span>
+            <h3 data-i18n="h1t">BSc Cybersecurity <span>at Arab Open University and The Open University</span></h3>
+            <p data-i18n="h1p">Where the curiosity got a direction.</p>
+          </li>
+          <li class="hop">
+            <span class="hop-n">2</span>
+            <span class="hop-when" data-i18n="h2w">Jul to Sep 2024 · freelance, full-time</span>
+            <h3 data-i18n="h2t">IT &amp; Network Technician <span>on-site</span></h3>
+            <p data-i18n="h2p">Installed and configured CCTV systems with full network integration, helped with structured cabling and rack organisation, configured switches and routers, and fixed connectivity issues under a senior technician.</p>
+          </li>
+          <li class="hop">
+            <span class="hop-n">3</span>
+            <span class="hop-when" data-i18n="h3w">Sep 2024 to Jan 2025 · full-time</span>
+            <h3 data-i18n="h3t">Junior IT Specialist <span>at Karam El-Sham</span></h3>
+            <p data-i18n="h3p">Technical support for workstations, printers, CCTV and network devices across around 15 restaurant branches, and new branch setups from zero, including cabling and switch configuration.</p>
+          </li>
+          <li class="hop">
+            <span class="hop-n">4</span>
+            <span class="hop-when" data-i18n="hFw">Jul to Sep 2026 · remote</span>
+            <h3 data-i18n="hFt">AI Intern <span>at FlyRank AI</span></h3>
+            <p data-i18n="hFp">Used prompt engineering and AI automation to speed up research, documentation and repetitive support tasks. Completed the AI Fluency track.</p>
+          </li>
+          <li class="hop">
+            <span class="hop-n">5</span>
+            <span class="hop-when" data-i18n="h4w">Sep to Nov 2026</span>
+            <h3 data-i18n="h4t">Penetration Testing Intern <span>at Tips Hindawi</span></h3>
+            <p data-i18n="h4p">Guided labs on HTTP and sessions, Burp Suite, XSS, CSRF, authentication and business-logic flaws, IDOR and APIs, plus recon with Nmap and Wireshark. Final project: the NileCare test, with five findings in the report and 11 more after it.</p>
+          </li>
+          <li class="hop">
+            <span class="hop-n">6</span>
+            <span class="hop-when" data-i18n="h5w">Sep to Dec 2026</span>
+            <h3 data-i18n="h5t">Python &amp; AI Agents Development Intern <span>at CodeMZ</span></h3>
+            <p data-i18n="h5p">Graduated with a final grade of 100/100, after defending the WhatsApp sales agent as my capstone.</p>
+          </li>
+          <li class="hop">
+            <span class="hop-n">7</span>
+            <span class="hop-when" data-i18n="h6w">Now</span>
+            <h3 data-i18n="h6t">Studying for CEH, and mentoring</h3>
+            <p data-i18n="h6p">Working toward CEH and two pentesting courses. CCNA mentor at SecX since Jul 2026, running quizzes and review sessions on IP addressing, subnetting, switching and routing. Next on the route: a red-team penetration testing project for graduation.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section class="section" id="certificates" data-route>
+      <div class="wrap">
+        <div class="section-head reveal"><h2 data-i18n="ceTitle">Certificates</h2></div>
+        <div class="certs reveal">
+          <div>
+            <h3 data-i18n="ceSec">Security</h3>
+            <ul>
+              <li>Professional Penetration Testing Internship (Tips Hindawi)<span data-i18n="ceEdrak">Edrak For AI, Nov 2026. 90 learning hours</span></li>
+              <li>GRC Fundamentals<span>Hunters 404, Dec 2026</span></li>
+              <li>Cyber Threat Management <a class="verify" href="https://www.credly.com/badges/cc7e53ae-b559-42cf-aae8-039b8c0072ff" target="_blank" rel="noopener" data-i18n="verify">Verify</a><span>Cisco Networking Academy, Jul 2026</span></li>
+              <li>Cybersecurity For Beginners</li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-i18n="ceNet">Networking</h3>
+            <ul>
+              <li>CCNA: Introduction to Networks <a class="verify" href="https://www.credly.com/badges/e51e4a2d-b0fe-4cc9-87ed-142d8510c704/public_url" target="_blank" rel="noopener" data-i18n="verify">Verify</a><span>Cisco Networking Academy, Mar 2026</span></li>
+              <li>CCNA: Switching, Routing, and Wireless Essentials <a class="verify" href="https://www.credly.com/badges/5b7dff53-006c-4a93-9ee5-c8202ff4b023/public_url" target="_blank" rel="noopener" data-i18n="verify">Verify</a><span>Cisco Networking Academy, Jul 2026</span></li>
+              <li>CCNA: Enterprise Networking, Security, and Automation <a class="verify" href="https://www.credly.com/badges/e1933dbb-cfe3-4148-9f75-bd0cd5cf85ee/public_url" target="_blank" rel="noopener" data-i18n="verify">Verify</a><span>Cisco Networking Academy, Jul 2026</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-i18n="ceAi">AI and development</h3>
+            <ul>
+              <li>Python &amp; AI Agents Development Track <a class="verify" href="https://internship.codemz.com/verify?id=707aQprrjMXzsespr7MF7fKLCTN2&amp;type=graduation" target="_blank" rel="noopener" data-i18n="verify">Verify</a><span data-i18n="ceCodemz">CodeMZ, Dec 2026. Final grade 100/100</span></li>
+              <li>AI Fluency: Framework &amp; Foundations <a class="verify" href="https://verify.skilljar.com/c/n4ys6x55y7dm" target="_blank" rel="noopener" data-i18n="verify">Verify</a><span>Anthropic, Aug 2026</span></li>
+              <li>AI Fluency track, FlyRank AI Internship <a class="verify" href="https://internship.flyrank.ai/verify/FR-D11-2BF78-076AF?first_name=Moaz" target="_blank" rel="noopener" data-i18n="verify">Verify</a><span>FlyRank, Nov 2026</span></li>
+              <li>LLM Engineering Bootcamp <a class="verify" href="https://mlsaegypt.org/validate/6a9f2ed2785094641cd88a78" target="_blank" rel="noopener" data-i18n="verify">Verify</a><span data-i18n="ceLlm">FirstShip Campus Club, AOU. Sep 2026</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="progress-block reveal">
+          <h3 data-i18n="ipTitle">In progress</h3>
+          <p data-i18n="ipText">What I'm working through right now.</p>
+          <ul class="progress-list">
+            <li class="progress-item">
+              <span class="kind" data-i18n="ipCert">Certification</span>
+              <h4>CEH: Certified Ethical Hacker</h4>
+              <p class="by">EC-Council</p>
+              <div class="bar" aria-hidden="true"></div>
+              <span class="bar-label" data-i18n="ipStudying">Studying now</span>
+            </li>
+            <li class="progress-item">
+              <span class="kind" data-i18n="ipCourse">Course</span>
+              <h4>Web Penetration Testing and Bug Bounty</h4>
+              <p class="by">Cyber3rb</p>
+              <div class="bar" aria-hidden="true"></div>
+              <span class="bar-label" data-i18n="ipInProgress">In progress</span>
+            </li>
+            <li class="progress-item">
+              <span class="kind" data-i18n="ipCourse">Course</span>
+              <h4>Penetration Testing Student (PTS)</h4>
+              <p class="by">Udemy</p>
+              <div class="bar" aria-hidden="true"></div>
+              <span class="bar-label" data-i18n="ipInProgress">In progress</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Write-ups -->
+    <section class="section" id="writeups" data-route>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 data-i18n="wuTitle">Write-ups</h2>
+          <p data-i18n="wuText">Bugs I find and labs I break, written up step by step.</p>
+        </div>
+        <ul class="post-list" id="post-list" data-limit="3"></ul>
+        <div class="writeups-empty reveal" id="writeups-empty">
+          <div class="glyph">$ ls writeups/
+total 0</div>
+          <p data-i18n="wuEmpty">Nothing here yet. When I find a bug and it's been fixed and disclosed, the write-up goes here first.</p>
+        </div>
+        <div class="feature-links"><a class="btn" href="blog.html" data-i18n="wuOpen">Open the blog</a></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" data-route>
+      <div class="wrap reveal">
+        <h2 data-i18n="coTitle">Get in touch</h2>
+        <p data-i18n="coText">Open to internships and junior roles in penetration testing, networking and IT. Email is the fastest way to reach me.</p>
+        <a class="contact-email" href="mailto:moazalaax@gmail.com">moazalaax@gmail.com</a>
+        <div class="contact-links">
+          <a class="btn" href="https://wa.me/201123558510" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="https://www.linkedin.com/in/moazalaa-el-deen" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/OxMOoaZz-X" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://discord.com/users/1034763845450858558" target="_blank" rel="noopener">Discord</a>
+          <a class="btn" href="https://hackerone.com/oxmoaaz-x" target="_blank" rel="noopener">HackerOne</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span data-i18n="footName">Moaz Alaa El-Deen X, Cairo</span>
+      <form class="ctf" id="ctf-form" autocomplete="off">
+        <label for="ctf-input" data-i18n="ctfLabel">Found the flag?</label>
+        <input id="ctf-input" type="text" placeholder="X{...}" spellcheck="false">
+        <button class="btn" type="submit" data-i18n="ctfSubmit">Submit</button>
+        <span class="ctf-msg" id="ctf-msg" aria-live="polite"></span>
+      </form>
+    </div>
+  </footer>
+
+  <button class="term-fab" type="button" data-open-terminal aria-label="Open the terminal"><span class="prompt">&gt;_</span> terminal <kbd>`</kbd></button>
+  <div class="term" id="term" role="dialog" aria-label="Terminal" aria-modal="false">
+    <div class="term-bar"><span><span class="dots"><i></i><i></i><i></i></span>x@moaz: ~</span><button class="term-close" type="button" id="term-close" aria-label="Close the terminal">esc ✕</button></div>
+    <div class="term-out" id="term-out"></div>
+    <div class="term-line"><span class="p">x@moaz:~$</span><input class="term-input" id="term-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Type a command"></div>
+    <div class="term-chips" id="term-chips"></div>
+  </div>
+
+  <script src="main.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>

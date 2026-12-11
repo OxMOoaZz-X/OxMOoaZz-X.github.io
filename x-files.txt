@@ -1,0 +1,8 @@
+x-files.txt
+-----------
+If you're reading this, you looked where most people don't. Respect.
+
+The flag is below, but not in plain text. It's base64.
+Decode it, then submit it in the footer of the site or in the terminal:  submit X{...}
+
+WHtjdXJpb3VzX2hvd190aGluZ3NfZmFpbH0=

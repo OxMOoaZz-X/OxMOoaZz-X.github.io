@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="docTitleCases">IT &amp; networking work | Moaz Alaa El-Deen X</title>
+  <meta name="description" content="Full-time IT and networking work across restaurant branches in 2024, and two problems I solved on the job.">
+  <meta name="theme-color" content="#0B0C0E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Moaz Alaa El-Deen X, home" data-i18n-attr="aria-label:brandLabel">
+        <span class="x-mark shine">X.</span>
+        <span class="brand-name" data-i18n="brandName">Moaz Alaa El-Deen</span>
+      </a>
+      <div class="header-right">
+        <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:navLabel">
+          <a href="index.html#pentest" data-i18n="navWork">Work</a>
+          <a href="network.html" aria-current="page" class="nav-optional" data-i18n="navField">Field work</a>
+          <a href="blog.html" class="nav-optional" data-i18n="navWriteups">Blog</a>
+          <a href="index.html#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="اقرأ الموقع بالعربي"><span class="ar-glyph">ع</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true"><img src="wave-mobile.jpg" alt="" width="1600" height="900" style="width:100%;height:100%;object-fit:cover;object-position:30% 60%"></div>
+      <div class="wrap">
+        <a class="back" href="index.html#field" data-i18n="backHome">Back to the main page</a>
+        <h1 data-i18n="csTitle">My IT and networking work</h1>
+        <p data-i18n="csText">From July 2024 to January 2025 I worked in IT and networking: first as a freelance field technician, then full-time as a Junior IT Specialist at Karam El-Sham. Here are both roles, and two problems I solved on the job.</p>
+        <div class="role-grid">
+          <article class="role-card">
+            <h2 data-i18n="roleKarT">Junior IT Specialist</h2>
+            <span class="meta" data-i18n="roleKarM">Karam El-Sham · Full-time, on-site · Sep 2024 to Jan 2025</span>
+            <p data-i18n="roleKarP">End-to-end technical support for workstations, printers, CCTV systems and network devices across around 15 restaurant branches. Fixed internet, LAN and software issues with minimal downtime, and helped set up two new branches from zero, including cabling and switch configuration.</p>
+          </article>
+          <article class="role-card">
+            <h2 data-i18n="roleFieldT">IT &amp; Network Technician</h2>
+            <span class="meta" data-i18n="roleFieldM">Freelance, full-time, on-site · Jul to Sep 2024</span>
+            <p data-i18n="roleFieldP">Installed and configured CCTV systems with full network integration, helped with structured cabling and rack organisation, configured switches and routers, and fixed connectivity issues under a senior technician.</p>
+          </article>
+        </div>
+        <div class="problems-head"><h2 data-i18n="probTitle">Two problems from the job</h2></div>
+      </div>
+    </section>
+
+    <section class="section" id="case-1">
+      <div class="wrap case">
+        <div>
+          <h2 data-i18n="cs1Title">A branch-wide network failure</h2>
+
+          <h3 data-i18n="csProblem">The problem</h3>
+          <p data-i18n="cs1Problem">A restaurant branch network went down. The internet was unavailable and the cashier system couldn't reach the devices it needed. The cause wasn't obvious: it could have been the ISP, the router, the server, the cabling, or a connected device.</p>
+
+          <div class="trace" id="trace">
+            <div class="trace-head">
+              <p data-i18n="traceLabel">Five places it could have been</p>
+              <button class="btn" id="trace-run" type="button">Trace the fault</button>
+            </div>
+            <ol class="suspects">
+              <li class="suspect"><span data-i18n="sIsp">ISP</span><small></small></li>
+              <li class="suspect"><span data-i18n="sRouter">Router</span><small></small></li>
+              <li class="suspect"><span data-i18n="sServer">Main server</span><small></small></li>
+              <li class="suspect"><span data-i18n="sCabling">Rack cabling</span><small></small></li>
+              <li class="suspect" data-cause><span data-i18n="sDevices">Connected devices</span><small></small></li>
+            </ol>
+            <p class="trace-result" id="trace-result" aria-live="polite"></p>
+          </div>
+
+          <h3 data-i18n="csDid">What I did</h3>
+          <p data-i18n="cs1Did">I checked the possible failure points one by one instead of assuming the ISP was at fault. I spent around two hours inspecting the rack, the cabling, and the router-to-computer connections, and found that a data cable had been connected to the fingerprint attendance device by mistake. I removed it and restarted the main server and the router.</p>
+
+          <h3 data-i18n="csResult">The result</h3>
+          <p data-i18n="cs1Result">What looked like an internet or hardware failure turned out to be one wrong physical connection. Finding it meant checking everything in order, not stopping at the first likely explanation.</p>
+
+          <p class="skills-line"><span data-i18n="csSkills"><strong>Skills:</strong></span> <span data-i18n="cs1Skills">LAN troubleshooting, fault isolation, physical connections, router and server recovery.</span></p>
+        </div>
+
+        <figure class="case-photos">
+          <img src="photo-router.jpg" alt="The branch router with its network cables, taken during the troubleshooting call" width="720" height="1595">
+          <figcaption data-i18n="cs1Cap">The router involved in this outage, October 2024.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="case-2">
+      <div class="wrap case">
+        <div>
+          <h2 data-i18n="cs2Title">Setting up a branch network</h2>
+
+          <h3 data-i18n="csProblem">The problem</h3>
+          <p data-i18n="cs2Problem">A branch holds many kinds of devices: POS systems, printers, cameras, fingerprint devices and servers. All of them need to be connected correctly and stay easy to identify later.</p>
+
+          <h3 data-i18n="csDid">What I did</h3>
+          <p data-i18n="cs2Did">I ran and organised the cabling, marked the start and end point of each connection, and configured each CCTV camera for the right IP address and physical coverage.</p>
+
+          <h3 data-i18n="csResult">The result</h3>
+          <p data-i18n="cs2Result">Repeated, hands-on time with real infrastructure: how cabling, devices, IP configuration and the people using them all depend on each other.</p>
+
+          <p class="skills-line"><span data-i18n="csSkills"><strong>Skills:</strong></span> <span data-i18n="cs2Skills">Structured cabling and labelling, IP camera configuration, DVR setup.</span></p>
+        </div>
+
+        <figure class="case-photos two">
+          <img src="photo-dvr.jpg" alt="Holding a Hikvision DVR next to the branch computer during CCTV setup" width="520" height="1152" loading="lazy">
+          <img src="photo-camera.jpg" alt="An IP camera mounted under the ceiling of the restaurant" width="520" height="1152" loading="lazy">
+          <figcaption data-i18n="cs2Cap">DVR setup and a camera install, September 2024.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <h2 data-i18n="coTitle">Get in touch</h2>
+        <p data-i18n="csContact">Open to internships and junior roles in penetration testing, networking and IT.</p>
+        <a class="contact-email" href="mailto:moazalaax@gmail.com">moazalaax@gmail.com</a>
+        <div class="contact-links">
+          <a class="btn" href="index.html" data-i18n="backHome">Back to the main page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span data-i18n="footName">Moaz Alaa El-Deen X, Cairo</span>
+      <form class="ctf" id="ctf-form" autocomplete="off">
+        <label for="ctf-input" data-i18n="ctfLabel">Found the flag?</label>
+        <input id="ctf-input" type="text" placeholder="X{...}" spellcheck="false">
+        <button class="btn" type="submit" data-i18n="ctfSubmit">Submit</button>
+        <span class="ctf-msg" id="ctf-msg" aria-live="polite"></span>
+      </form>
+    </div>
+  </footer>
+
+  <button class="term-fab" type="button" data-open-terminal aria-label="Open the terminal"><span class="prompt">&gt;_</span> terminal <kbd>`</kbd></button>
+  <div class="term" id="term" role="dialog" aria-label="Terminal" aria-modal="false">
+    <div class="term-bar"><span><span class="dots"><i></i><i></i><i></i></span>x@moaz: ~</span><button class="term-close" type="button" id="term-close" aria-label="Close the terminal">esc ✕</button></div>
+    <div class="term-out" id="term-out"></div>
+    <div class="term-line"><span class="p">x@moaz:~$</span><input class="term-input" id="term-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Type a command"></div>
+    <div class="term-chips" id="term-chips"></div>
+  </div>
+
+  <script src="main.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>

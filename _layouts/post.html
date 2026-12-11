@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}" dir="{% if page.lang == 'ar' %}rtl{% else %}ltr{% endif %}" data-lock-lang>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | Moaz Alaa El-Deen X</title>
+  {% assign desc = page.summary | default: page.excerpt | strip_html | strip_newlines | truncate: 160 %}
+  <meta name="description" content="{{ desc | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ desc | escape }}">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="{{ '/wave.jpg' | absolute_url }}">
+  <meta name="theme-color" content="#0B0C0E">
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  <script src="{{ '/i18n.js' | relative_url }}"></script>
+</head>
+<body data-root="{{ '/' | relative_url }}">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Moaz Alaa El-Deen X, home" data-i18n-attr="aria-label:brandLabel">
+        <span class="x-mark shine">X.</span>
+        <span class="brand-name" data-i18n="brandName">Moaz Alaa El-Deen</span>
+      </a>
+      <div class="header-right">
+        <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:navLabel">
+          <a href="{{ '/#pentest' | relative_url }}" data-i18n="navWork">Work</a>
+          <a href="{{ '/network.html' | relative_url }}" class="nav-optional" data-i18n="navField">Field work</a>
+          <a href="{{ '/blog.html' | relative_url }}" aria-current="page" class="nav-optional" data-i18n="navWriteups">Blog</a>
+          <a href="{{ '/#contact' | relative_url }}" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <div class="wrap post-wrap">
+        <a class="back" href="{{ '/blog.html' | relative_url }}" data-i18n="backBlog">All write-ups</a>
+        <h1 class="post-title">{{ page.title }}</h1>
+        <p class="post-meta">
+          <time dir="ltr" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>{% if page.tags and page.tags.size > 0 %}<span class="post-tags">{% for tag in page.tags %}<span class="post-tag">{{ tag }}</span>{% endfor %}</span>{% endif %}
+        </p>
+        <div class="prose">
+{{ content }}
+        </div>
+        <div class="post-end">
+          <a class="btn" href="{{ '/blog.html' | relative_url }}" data-i18n="backBlog">All write-ups</a>
+          <a class="btn btn-primary" href="mailto:moazalaax@gmail.com" data-i18n="coTitle">Get in touch</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span data-i18n="footName">Moaz Alaa El-Deen X, Cairo</span>
+      <form class="ctf" id="ctf-form" autocomplete="off">
+        <label for="ctf-input" data-i18n="ctfLabel">Found the flag?</label>
+        <input id="ctf-input" type="text" placeholder="X{...}" spellcheck="false">
+        <button class="btn" type="submit" data-i18n="ctfSubmit">Submit</button>
+        <span class="ctf-msg" id="ctf-msg" aria-live="polite"></span>
+      </form>
+    </div>
+  </footer>
+
+  <button class="term-fab" type="button" data-open-terminal aria-label="Open the terminal"><span class="prompt">&gt;_</span> terminal <kbd>`</kbd></button>
+  <div class="term" id="term" role="dialog" aria-label="Terminal" aria-modal="false">
+    <div class="term-bar"><span><span class="dots"><i></i><i></i><i></i></span>x@moaz: ~</span><button class="term-close" type="button" id="term-close" aria-label="Close the terminal">esc ✕</button></div>
+    <div class="term-out" id="term-out"></div>
+    <div class="term-line"><span class="p">x@moaz:~$</span><input class="term-input" id="term-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Type a command"></div>
+    <div class="term-chips" id="term-chips"></div>
+  </div>
+
+  <script src="{{ '/main.js' | relative_url }}"></script>
+  <script src="{{ '/terminal.js' | relative_url }}"></script>
+</body>
+</html>
