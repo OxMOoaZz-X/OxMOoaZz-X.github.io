@@ -175,6 +175,7 @@ html[lang="ar"] .hero-name { letter-spacing: 0; line-height: 1.25; font-weight: 
 .rotator { color: var(--glow); min-width: 1ch; }
 .rotator::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-inline-start: 3px; vertical-align: -0.12em; background: var(--glow); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
+@media (max-width: 600px) { .welcome { border-radius: 14px; font-size: .74rem; letter-spacing: .05em; } }
 .hero-tagline { font-family: var(--serif); font-size: clamp(1.15rem, 2.2vw, 1.6rem); line-height: 1.3; margin: 0 auto; color: var(--soft); max-width: 34rem; }
 .hero-sub { color: var(--soft); max-width: 36rem; margin: 0 auto; font-size: 1.02rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 2rem; }
@@ -582,3 +583,27 @@ html[lang="ar"] .prose { line-height: 2; }
 .highlight .na, .highlight .nb, .highlight .bp { color: #F5B971; }
 .highlight .o, .highlight .p { color: var(--soft); }
 .highlight .gd { color: var(--signal); } .highlight .gi { color: var(--ok); }
+
+/* ---- welcome line (hero) ---- */
+.welcome {
+  font-family: var(--mono); font-size: clamp(.8rem, 1.6vw, 1rem);
+  letter-spacing: .08em; text-transform: uppercase;
+  color: #D9D3F2; margin: 0 0 1rem;
+  display: inline-block; line-height: 1.6; max-width: 100%;
+  padding: .4em 1.1em; border: 1px solid rgba(155,135,245,.35); border-radius: 999px;
+  background: rgba(11,12,14,.45); backdrop-filter: blur(4px);
+}
+.welcome-prompt { color: var(--glow, #b9a7ff); font-weight: 700; letter-spacing: 0; margin-inline-end: .35em; }
+.welcome-caret { width: .55em; height: 1.05em; background: var(--glow, #b9a7ff); display: inline-block; vertical-align: -.18em; animation: caret 1.1s steps(1) infinite; margin-inline-start: .3em; }
+html[lang="ar"] .welcome { font-family: var(--sans); letter-spacing: 0; text-transform: none; }
+@keyframes caret { 50% { opacity: 0; } }
+@media (max-width: 600px) { .welcome { border-radius: 14px; font-size: .74rem; letter-spacing: .05em; } }
+@media (prefers-reduced-motion: reduce) { .welcome-caret { animation: none; } }
+
+/* ---- philosophy ---- */
+.quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.quote { border: 1px solid var(--line-strong); border-radius: 14px; padding: 1.6rem 1.5rem; background: rgba(255,255,255,.02); }
+.quote blockquote { margin: 0 0 1rem; font-family: "Instrument Serif", serif; font-style: italic; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.25; color: var(--paper); }
+.quote-src { margin: 0 0 .6rem; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--glow, #b9a7ff); }
+html[lang="ar"] .quote-src { letter-spacing: 0; }
+.quote-note { margin: 0; color: var(--soft); font-size: .95rem; }
