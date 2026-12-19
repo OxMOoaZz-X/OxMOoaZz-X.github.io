@@ -607,3 +607,13 @@ html[lang="ar"] .welcome { font-family: var(--sans); letter-spacing: 0; text-tra
 .quote-src { margin: 0 0 .6rem; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--glow, #b9a7ff); }
 html[lang="ar"] .quote-src { letter-spacing: 0; }
 .quote-note { margin: 0; color: var(--soft); font-size: .95rem; }
+
+/* ---- CodeAlpha tasks ---- */
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.task { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line-strong); border-radius: 14px; padding: 1.6rem 1.5rem 1.5rem; background: rgba(255,255,255,.02); transition: border-color .3s; }
+.task:hover { border-color: var(--glow); }
+.task-n { font-family: var(--mono); font-size: .78rem; color: var(--glow); letter-spacing: .1em; }
+.task h3 { font-size: 1.6rem; margin: .4rem 0 .7rem; }
+.task p { margin: 0 0 1rem; color: var(--soft); font-size: .95rem; }
+.task .task-tools { font-family: var(--mono); font-size: .78rem; color: var(--grey); margin-top: auto; }
+.task-links { display: flex; gap: .6rem; flex-wrap: wrap; }
