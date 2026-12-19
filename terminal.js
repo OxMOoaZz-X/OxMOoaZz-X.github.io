@@ -83,7 +83,7 @@
     "": ["about.txt", "contact.txt", "robots.txt", "projects/", "certificates/", "writeups/"],
     projects: ["nilecare-pentest/", "whatsapp-agent/", "network-field-work/"],
     certificates: ["ccna-introduction-to-networks", "ccna-switching-routing-wireless", "ccna-enterprise-networking", "cyber-threat-management", "cybersecurity-for-beginners", "pentest-internship-edrak", "grc-fundamentals-hunters404", "python-ai-agents-codemz", "llm-engineering-bootcamp", "in-progress/"],
-    "certificates/in-progress": ["ceh", "cyber3rb-web-pentesting-bug-bounty", "pts-penetration-testing-student"],
+    "certificates/in-progress": ["ceh", "cyber3rb-web-pentesting-bug-bounty", "pts-penetration-testing-student", "red-teaming-ethical-hacking-bug-hunting"],
     writeups: []
   };
   const SECTIONS = {

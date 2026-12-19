@@ -390,7 +390,7 @@ html[lang="ar"] .case-link:hover svg { transform: scaleX(-1) translateX(3px); }
 .progress-block { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .progress-block h3 { font-size: 1.7rem; margin-bottom: .4rem; }
 .progress-block > p { color: var(--grey); margin-bottom: 1.4rem; }
-.progress-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; }
+.progress-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
 @media (max-width: 900px) { .progress-list { grid-template-columns: 1fr; } }
 .progress-item { border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1.1rem 1.2rem 1.2rem; background: var(--ink); }
 .progress-item .kind { font-size: .78rem; color: var(--grey); }
